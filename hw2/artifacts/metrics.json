@@ -1,0 +1,105 @@
+{
+  "track": "nlp",
+  "model": "BAAI/bge-m3",
+  "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "dataset": "RCC-MSU/collection3",
+  "classes": [
+    "LOC",
+    "ORG",
+    "PER"
+  ],
+  "n_train": 9301,
+  "n_val": 2153,
+  "n_test": 1922,
+  "params_total": 566712327,
+  "baseline": {
+    "majority": {
+      "f1_micro": 0.5613437195715676,
+      "f1_macro": 0.5785510074917143,
+      "precision": 0.5625762381068553,
+      "recall": 0.5601165897498178
+    },
+    "random_head": {
+      "f1_micro": 0.018791177313090806,
+      "f1_macro": 0.020299928349395025,
+      "precision": 0.012295696506222822,
+      "recall": 0.039834831187758074
+    }
+  },
+  "final": {
+    "f1_micro": 0.9750747756729811,
+    "f1_macro": 0.9736183834399942,
+    "precision": 0.9724086502609992,
+    "recall": 0.9777555611097226,
+    "token_f1": 0.9805185896556455,
+    "per_type": {
+      "LOC": {
+        "precision": 0.9813559322033898,
+        "recall": 0.985531914893617,
+        "f1-score": 0.9834394904458599,
+        "support": 1175
+      },
+      "ORG": {
+        "precision": 0.9355852317360566,
+        "recall": 0.9482484076433121,
+        "f1-score": 0.9418742586002373,
+        "support": 1256
+      },
+      "PER": {
+        "precision": 0.9955414012738854,
+        "recall": 0.9955414012738854,
+        "f1-score": 0.9955414012738854,
+        "support": 1570
+      }
+    }
+  },
+  "ablation": {
+    "kind": "freeze",
+    "full": {
+      "trainable_params": 566712327,
+      "train_time_sec": 659.393794416,
+      "val": {
+        "f1_micro": 0.9731429954028551,
+        "f1_macro": 0.971598218990605,
+        "precision": 0.9693902145095203,
+        "recall": 0.9769249453485548,
+        "token_f1": 0.9791266135677011
+      },
+      "test": {
+        "f1_micro": 0.9750747756729811,
+        "f1_macro": 0.9736183834399942,
+        "precision": 0.9724086502609992,
+        "recall": 0.9777555611097226,
+        "token_f1": 0.9805185896556455
+      }
+    },
+    "freeze": {
+      "trainable_params": 7175,
+      "train_time_sec": 252.51175651900007,
+      "val": {
+        "f1_micro": 0.003856350927934442,
+        "f1_macro": 0.003534810720439463,
+        "precision": 0.25,
+        "recall": 0.0019431624969638087,
+        "token_f1": 0.004646078163432632
+      },
+      "test": {
+        "f1_micro": 0.0034782608695652175,
+        "f1_macro": 0.002927645336679214,
+        "precision": 0.2916666666666667,
+        "recall": 0.0017495626093476631,
+        "token_f1": 0.0030116358658453116
+      }
+    }
+  },
+  "errors": {
+    "correct": 4022,
+    "boundary": 71,
+    "type": 6,
+    "missed": 18,
+    "spurious": 42
+  },
+  "device": "Tesla T4",
+  "train_time_sec": 659.393794416,
+  "fast_mode": false
+}
